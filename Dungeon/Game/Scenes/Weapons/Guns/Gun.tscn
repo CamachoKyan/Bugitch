@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bwl7pljod6fec"]
+
+[ext_resource type="Script" uid="uid://djakebec077sx" path="res://Game/Scripts/Weapons/Guns/Gun.gd" id="1_rann2"]
+[ext_resource type="Texture2D" uid="uid://drce4qxw1q3hy" path="res://Game/Assets/Weapons/Guns/Armas.png" id="2_2l7cp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juetv"]
+atlas = ExtResource("2_2l7cp")
+region = Rect2(1, 2, 16, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qe4n8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_juetv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Gun" type="Node2D" unique_id=811164911 node_paths=PackedStringArray("bullet_spawn")]
+position = Vector2(6, -1)
+script = ExtResource("1_rann2")
+bullet_spawn = NodePath("BulletSpawn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1789155762]
+sprite_frames = SubResource("SpriteFrames_qe4n8")
+animation = &"idle"
+
+[node name="BulletSpawn" type="Marker2D" parent="." unique_id=163278479]
+position = Vector2(11, -2)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=794827718]
+zoom = Vector2(8.61, 8.61)

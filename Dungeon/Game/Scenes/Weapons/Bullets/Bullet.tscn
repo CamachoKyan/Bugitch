@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cnhnss541pxjb"]
+
+[ext_resource type="Script" uid="uid://dw80ddqmlil18" path="res://Game/Scripts/Weapons/Bullets/Bullet.gd" id="1_pfgpj"]
+[ext_resource type="Texture2D" uid="uid://drce4qxw1q3hy" path="res://Game/Assets/Weapons/Guns/Armas.png" id="1_phk8r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_phk8r"]
+radius = 3.0
+
+[node name="Area2D" type="Area2D" unique_id=1249431801]
+collision_layer = 32770
+collision_mask = 32770
+script = ExtResource("1_pfgpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=644867628]
+shape = SubResource("CircleShape2D_phk8r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1594265268]
+texture = ExtResource("1_phk8r")
+region_enabled = true
+region_rect = Rect2(21, 3, 5, 4)
+
+[node name="Timer" type="Timer" parent="." unique_id=1672178081]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="BulletImpact"]
+[connection signal="timeout" from="Timer" to="." method="BulletDeath"]

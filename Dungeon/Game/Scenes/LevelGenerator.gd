@@ -4,9 +4,18 @@ var DungeonRoom=Object
 
 @export var DungeonTileMap: TileMapLayer
 @export var player: CharacterBody2D
+var RoomHitBox = preload("uid://b3scmo70pkb8a")
+#const ROOM_HIT_BOX_BATTLE = 
+const R_HIT_BOX = preload("res://Game/Scenes/RoomHitBoxBattle/RHitBox.tscn")
+var RHitbox 
 
-# Called when the node enters the scene tree for the first time.
+
+#region Generador de Salas
 func _ready() -> void:
+	
+	#Creación de sala de inicio y sus propiedades
+	
+	Global.CurrentLvlMap = self
 
 	var Conections= [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 	
@@ -17,10 +26,9 @@ func _ready() -> void:
 	var dir
 	var StartRoom = DungeonType.new()
 	StartRoom.Position = Vector2i(randi_range(0,4),randi_range(0,4))
-	StartRoom.Position = Vector2.ZERO
+	#StartRoom.Position = Vector2(0,1)
 	StartRoom.Type="Start"
 	StartRoom.Size = Vector2.ONE *21
-
 	
 	print("Posición de Inicio: ",StartRoom.Position)
 	
@@ -37,7 +45,7 @@ func _ready() -> void:
 		var LastRoom= Rooms[n]
 		var RoomToGenerate = DungeonType.new()
 		var RoomPos = Rooms[Rooms.size()-1].Position
-		RoomToGenerate.Size = Vector2i(randi_range(7,21),randi_range(7,21))
+		RoomToGenerate.Size = Vector2i(randi_range(14,21),randi_range(14,21))
 		print(RoomToGenerate.Size)
 		if Rooms[n].Conections.is_empty():
 			printerr("Ta vacio")
@@ -82,8 +90,23 @@ func _ready() -> void:
 	
 	
 	for n in Rooms.size():
+		
 		#print(Rooms[n].Position)
 		var CreateRoomPos = ((Rooms[n].Position + Vector2i(1,1) )) * Vector2i(53,53) -Vector2i(22,22)
+		#if n != 0 and n!= Rooms.size()-1:
+			#RHitbox = RoomHitBox.instantiate()
+			#RHitbox.position = CreateRoomPos * 16
+			#RHitbox.position += 16*Vector2(.5,.5)
+			#print("Pos de la HitBox: ",CreateRoomPos)
+			#RHitbox.scale = Rooms[n].Size * 30
+			#
+			#add_child(RHitbox)
+		
+		Rooms[n].position = CreateRoomPos * 16
+		Rooms[n].position += 16*Vector2(.5,.5)
+		
+		add_child(Rooms[n])
+		
 		var NextRoomPos
 		if n != Rooms.size()-1:
 			NextRoomPos = ((Rooms[n+1].Position + Vector2i(1,1) )) * Vector2i(53,53) -Vector2i(22,22)
@@ -135,11 +158,37 @@ func _ready() -> void:
 								#DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
 								##print("AYYYYYYYY")
 		#
-			
+		if !Rooms[n].ConectionDir.is_empty() and n != Rooms.size()-1:
+			#var conectionpos
+			#var anch
+			for roms in Rooms[n].ConectionDir:
+				
+				if roms == Vector2i.DOWN:
+					#conectionpos = CreateRoomPos.y + (27 *roms.y)
+					#anch =   5
+					for j in range(CreateRoomPos.x-2,CreateRoomPos.x+3):
+						for k in range(CreateRoomPos.y,NextRoomPos.y):
+								DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								#print("aaayyyyy")
+				elif roms == Vector2i.UP:
+					for j in range(CreateRoomPos.x-2,CreateRoomPos.x+3):
+						for k in range(NextRoomPos.y,CreateRoomPos.y):
+								DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								#print("aaayyyyy")
+				elif roms == Vector2i.RIGHT:
+					for j in range(CreateRoomPos.x,NextRoomPos.x):
+						for k in range(CreateRoomPos.y-2,CreateRoomPos.y+3):
+							DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								#print("aaayyyyy")
+				elif roms == Vector2i.LEFT:
+					for j in range(NextRoomPos.x,CreateRoomPos.x):
+						for k in range(CreateRoomPos.y-2,CreateRoomPos.y+3):
+							DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
 			
 		for x in range( (CreateRoomPos.x - (Rooms[n].Size.x)),(CreateRoomPos.x + (Rooms[n].Size.x))+1) :
 			#print("Dentro")
 			for z in range( CreateRoomPos.y - (Rooms[n].Size.y),CreateRoomPos.y + (Rooms[n].Size.y)+1 ):
+				
 				if x == (CreateRoomPos.x - (Rooms[n].Size.x)):
 					DungeonTileMap.set_cell(Vector2i(x,z),1,Vector2i(0,2))
 					
@@ -158,17 +207,55 @@ func _ready() -> void:
 					
 		print(Rooms[n].Type)
 		DungeonTileMap.set_cell(CreateRoomPos,1,Vector2i(3,2))
+		#if Rooms[n].Type == "Dungeon":
+			##print("arañita en: ",CreateRoomPos)
+			#for spoo in range(2,7):
+				#print("arañita ",spoo)
+				#const SPIDER = preload("uid://bqqq8xt5d4atl")
+				#var spooder = SPIDER.instantiate()
+				#
+				##print(RoomHitBox)
+				##print(RoomHitBox)
+				#spooder.position = RHitbox.position + (Vector2(randi_range(-Rooms[n].Size.x+1,Rooms[n].Size.x-1),randi_range(-Rooms[n].Size.y+1,Rooms[n].Size.y-1)) *16)
+				#add_child(spooder)
+	
+	
+	
 		#42
-		if !Rooms[n].ConectionDir.is_empty() and n != Rooms.size()-1:
-			for roms in Rooms[n].ConectionDir:
-				var minx
-				var maxx
-				var sizeto
-				var anch
-				if roms == Vector2i.UP or roms == Vector2i.DOWN:
-					sizeto= (42-Rooms[n].Size.y - Rooms[n+1].Size.y)
-					anch = 5;
-					
+		#if !Rooms[n].ConectionDir.is_empty() and n != Rooms.size()-1:
+			#var conectionpos
+			#var anch
+			#for roms in Rooms[n].ConectionDir:
+				#
+				#if roms == Vector2i.DOWN:
+					##conectionpos = CreateRoomPos.y + (27 *roms.y)
+					##anch =   5
+					#for j in range(CreateRoomPos.x-2,CreateRoomPos.x+3):
+						#for k in range(CreateRoomPos.y,NextRoomPos.y):
+								#DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								##print("aaayyyyy")
+				#elif roms == Vector2i.UP:
+					#for j in range(CreateRoomPos.x-2,CreateRoomPos.x+3):
+						#for k in range(NextRoomPos.y,CreateRoomPos.y):
+								#DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								##print("aaayyyyy")
+				#elif roms == Vector2i.RIGHT:
+					#for j in range(CreateRoomPos.x,NextRoomPos.x):
+						#for k in range(CreateRoomPos.y-3,CreateRoomPos.y+2):
+							#DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								##print("aaayyyyy")
+				#elif roms == Vector2i.LEFT:
+					#for j in range(NextRoomPos.x,CreateRoomPos.x):
+						#for k in range(CreateRoomPos.y-3,CreateRoomPos.y+2):
+							#DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+								
+								
+				#if n != Rooms.size()-1:
+				#for j in range(CreateRoomPos-anch,CreateRoomPos+anch):
+					#for k in range(conectionpos,CreateRoomPos-conectionpos):
+							#DungeonTileMap.set_cell(Vector2i(j,k),1,Vector2i(3,5))
+												##print("AYYYYYYYY")
+				
 						#if n != Rooms.size()-1:
 									#for j in range(minx,maxx):
 										#for k in range(miny,maxy):
@@ -181,7 +268,21 @@ func _ready() -> void:
 	player.position = DungeonTileMap.map_to_local(((Rooms[0].Position + Vector2i(1,1) )) * Vector2i(53,53) -Vector2i(22,22)) 
 	
 	
-	
+##
+#	
+	#for cuartos in Rooms.size():
+		#if Rooms[cuartos].Type == "Dungeon":
+			##print("arañita en: ",CreateRoomPos)
+			#for spoo in range(2,7):
+				#print("arañita ",spoo)
+				#const SPIDER = preload("uid://bqqq8xt5d4atl")
+				#var spooder = SPIDER.instantiate()
+				#
+				#RoomHitBox.EnemiesOnRoom.append(spooder)
+				##print(RoomHitBox)
+				#spooder.position = RHitbox.position + (Vector2(randi_range(-Rooms[cuartos].Size.x+1,Rooms[cuartos].Size.x-1),randi_range(-Rooms[cuartos].Size.y+1,Rooms[cuartos].Size.y-1)) *16)
+				#add_child(spooder)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

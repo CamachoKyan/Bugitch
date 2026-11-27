@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bqqq8xt5d4atl"]
+
+[ext_resource type="Script" uid="uid://bpgc737445rc0" path="res://Game/Scripts/Enemies/Spider/Spider.gd" id="1_0khrm"]
+[ext_resource type="Texture2D" uid="uid://dapu5jqe1o4au" path="res://Game/Assets/Enemies/Spider.png" id="2_yctp5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2hyj"]
+size = Vector2(18, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
+radius = 32.0
+
+[node name="Spider" type="CharacterBody2D" unique_id=130266402 node_paths=PackedStringArray("attack_timer", "hit_box", "sprite_2d")]
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("1_0khrm")
+attack_timer = NodePath("AttackTimer")
+hit_box = NodePath("Sprite2D/Attack/CollisionShape2D")
+sprite_2d = NodePath("Sprite2D")
+
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=302035633]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_b2hyj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1973449463]
+position = Vector2(3, -10)
+texture = ExtResource("2_yctp5")
+
+[node name="Attack" type="Area2D" parent="Sprite2D" unique_id=1048107355]
+position = Vector2(6, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Attack" unique_id=1899044867]
+position = Vector2(-9, 0)
+shape = SubResource("CircleShape2D_qe4n8")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=284205681]
+wait_time = 1.5
+
+[connection signal="body_entered" from="Sprite2D/Attack" to="." method="SpiderHitBox"]
+[connection signal="body_exited" from="Sprite2D/Attack" to="." method="SpiderHitBoxExit"]
