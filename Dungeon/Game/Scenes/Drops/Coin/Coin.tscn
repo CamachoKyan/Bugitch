@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dhbijib10vdcv"]
+
+[ext_resource type="Texture2D" uid="uid://bfhgssjqcsksq" path="res://icon.svg" id="1_ivsr4"]
+[ext_resource type="Script" uid="uid://coyidh1g64yxs" path="res://Game/Scripts/Drops/Coin.gd" id="1_rggoy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
+radius = 24.0
+
+[node name="Coin" type="StaticBody2D" unique_id=1896804933]
+collision_layer = 256
+collision_mask = 256
+script = ExtResource("1_rggoy")
+metadata/_custom_type_script = "uid://ceujvmysqsna4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1901047254]
+shape = SubResource("CircleShape2D_qe4n8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1758265707]
+modulate = Color(1, 1, 0, 1)
+self_modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("1_ivsr4")

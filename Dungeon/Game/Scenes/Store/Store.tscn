@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dyverwva81cdl"]
+
+[ext_resource type="Texture2D" uid="uid://du5tud6ho3t31" path="res://Game/Assets/Store/Store.png" id="1_g0dxu"]
+[ext_resource type="Script" uid="uid://djoho6gu85rkk" path="res://Game/Scripts/Store/Store.gd" id="1_k076i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe4n8"]
+size = Vector2(62, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sau36"]
+size = Vector2(44, 35)
+
+[node name="Store" type="Node2D" unique_id=651938887 node_paths=PackedStringArray("item_1", "item_2", "item_3", "p_1", "p_2", "p_3")]
+script = ExtResource("1_k076i")
+item_1 = NodePath("P1/Item1")
+item_2 = NodePath("P2/CollisionShape2D/Item2")
+item_3 = NodePath("P3/CollisionShape2D/Item3")
+p_1 = NodePath("P1")
+p_2 = NodePath("P2")
+p_3 = NodePath("P3")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=499026899]
+collision_layer = 34817
+collision_mask = 34817
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=891551750]
+position = Vector2(1.5, -4)
+shape = SubResource("RectangleShape2D_qe4n8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=835989138]
+position = Vector2(-1, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_g0dxu")
+
+[node name="P1" type="StaticBody2D" parent="." unique_id=816333721]
+position = Vector2(-62, 35)
+collision_layer = 35072
+collision_mask = 35072
+metadata/Store = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="P1" unique_id=499163496]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_sau36")
+
+[node name="Item1" type="Marker2D" parent="P1" unique_id=1190661663]
+position = Vector2(0.5, -0.5)
+
+[node name="Block" type="StaticBody2D" parent="." unique_id=1978961253]
+position = Vector2(-62, 35)
+collision_layer = 34816
+collision_mask = 34816
+metadata/Store = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block" unique_id=420905699]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_sau36")
+
+[node name="P2" type="StaticBody2D" parent="." unique_id=319024301]
+position = Vector2(0, 35)
+collision_layer = 35072
+collision_mask = 35072
+metadata/Store = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="P2" unique_id=1620492544]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_sau36")
+
+[node name="Item2" type="Marker2D" parent="P2/CollisionShape2D" unique_id=1635337007]
+position = Vector2(-0.5, -8)
+
+[node name="Block2" type="StaticBody2D" parent="." unique_id=368843679]
+position = Vector2(0, 35)
+collision_layer = 34816
+collision_mask = 34816
+metadata/Store = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block2" unique_id=72169904]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_sau36")
+
+[node name="P3" type="StaticBody2D" parent="." unique_id=500275678]
+position = Vector2(58, 35)
+collision_layer = 35072
+collision_mask = 35072
+metadata/Store = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="P3" unique_id=557923672]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_sau36")
+
+[node name="Item3" type="Marker2D" parent="P3/CollisionShape2D" unique_id=288299982]
+position = Vector2(0, -8)
+
+[node name="Block3" type="StaticBody2D" parent="." unique_id=174367159]
+position = Vector2(58, 35)
+collision_layer = 34816
+collision_mask = 34816
+metadata/Store = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block3" unique_id=360758969]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_sau36")

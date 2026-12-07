@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dqv8biaa8owj"]
+
+[ext_resource type="Texture2D" uid="uid://tbyo5j43m2ah" path="res://Lynx.png" id="1_fc07t"]
+[ext_resource type="Script" uid="uid://jwes3qns8u5v" path="res://Game/Scripts/UI/BootSplash/BootSplash.gd" id="1_t678a"]
+[ext_resource type="Shader" uid="uid://dsffwo7ad0png" path="res://Game/Scripts/UI/BootSplash/BootSplash.gdshader" id="1_ti0aw"]
+
+[sub_resource type="Animation" id="Animation_vw7fi"]
+resource_name = "BootSplash"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0333333, 9, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t678a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_afj8i"]
+_data = {
+&"BootSplash": SubResource("Animation_vw7fi"),
+&"RESET": SubResource("Animation_t678a")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ti0aw"]
+shader = ExtResource("1_ti0aw")
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_rate = 0.50000002375
+shader_parameter/shake_speed = 2.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[node name="BootSplash" type="CanvasLayer" unique_id=1076074582 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_t678a")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=169394162]
+libraries/ = SubResource("AnimationLibrary_afj8i")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=456687102]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05189325, 0.038409192, 0.048445098, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1821120741]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 320.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fc07t")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1404006788]
+material = SubResource("ShaderMaterial_ti0aw")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -472.5
+offset_top = -309.5
+offset_right = 472.5
+offset_bottom = 309.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fc07t")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1232788063]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="AnimationFinished"]

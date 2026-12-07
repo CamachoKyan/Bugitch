@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c67xjasut5ua2"]
+
+[ext_resource type="Script" uid="uid://btmedy7exjfcq" path="res://Game/Scripts/Weapons/Melee/Sword.gd" id="1_ubgdb"]
+[ext_resource type="Texture2D" uid="uid://c3flkctucimrh" path="res://Game/Assets/Weapons/Melee/Armas_3.png" id="2_8h1w3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cwyky"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8h1w3"]
+radius = 16.0
+
+[node name="Sword" type="Node2D" unique_id=1880463571 node_paths=PackedStringArray("HitBoxSword", "sprite_2d", "collision_shape_2d", "area_collision")]
+rotation = -0.6917636
+script = ExtResource("1_ubgdb")
+HitBoxSword = NodePath("Area2D")
+sprite_2d = NodePath("Area2D/Sprite2D")
+collision_shape_2d = NodePath("Area2D/CollisionShape2D")
+area_collision = NodePath("Area2D2/AreaCollision")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=514280666]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=874452867]
+position = Vector2(19, 0)
+texture = ExtResource("2_8h1w3")
+region_enabled = true
+region_rect = Rect2(1, 2, 37, 11)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1828126556]
+position = Vector2(23, 0)
+shape = SubResource("CircleShape2D_cwyky")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=806649267]
+collision_layer = 256
+collision_mask = 256
+
+[node name="AreaCollision" type="CollisionShape2D" parent="Area2D2" unique_id=723538373]
+shape = SubResource("CircleShape2D_8h1w3")
+
+[connection signal="body_entered" from="Area2D" to="." method="SwordHitBox"]
+[connection signal="body_exited" from="Area2D" to="." method="SwordHitBoxExit"]

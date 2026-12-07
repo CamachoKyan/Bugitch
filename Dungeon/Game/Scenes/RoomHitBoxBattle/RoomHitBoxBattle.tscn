@@ -5,11 +5,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sau36"]
 size = Vector2(1, 1)
 
-[node name="RoomHitBox" type="Area2D" unique_id=1529779427 node_paths=PackedStringArray("HitBox")]
-collision_layer = 32768
-collision_mask = 32768
+[node name="RoomHitBox" type="Area2D" unique_id=1529779427]
+collision_layer = 524288
+collision_mask = 524288
 script = ExtResource("1_c5n0j")
-HitBox = NodePath("HitBox")
 
 [node name="HitBox" type="CollisionShape2D" parent="." unique_id=14630991]
 shape = SubResource("RectangleShape2D_sau36")

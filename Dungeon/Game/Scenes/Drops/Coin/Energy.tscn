@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cyvws8uvxgpfx"]
+
+[ext_resource type="Script" uid="uid://drbwmhfwfp26f" path="res://Game/Scripts/Drops/Energy.gd" id="1_lu723"]
+[ext_resource type="Texture2D" uid="uid://bfhgssjqcsksq" path="res://icon.svg" id="1_r50lw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
+radius = 4.0
+
+[node name="Energy" type="StaticBody2D" unique_id=792193833]
+collision_layer = 256
+collision_mask = 256
+input_pickable = true
+script = ExtResource("1_lu723")
+metadata/_custom_type_script = "uid://ceujvmysqsna4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1816502828]
+shape = SubResource("CircleShape2D_qe4n8")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1203956025]
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("1_r50lw")

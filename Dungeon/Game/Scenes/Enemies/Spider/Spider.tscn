@@ -7,15 +7,17 @@
 size = Vector2(18, 10)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
-radius = 32.0
+radius = 48.0
 
-[node name="Spider" type="CharacterBody2D" unique_id=130266402 node_paths=PackedStringArray("attack_timer", "hit_box", "sprite_2d")]
+[node name="Spider" type="CharacterBody2D" unique_id=130266402 node_paths=PackedStringArray("attack_timer", "hit_box", "sprite_2d", "navigation_agent_2d", "path_update")]
 collision_layer = 3
-collision_mask = 0
+collision_mask = 32770
 script = ExtResource("1_0khrm")
 attack_timer = NodePath("AttackTimer")
 hit_box = NodePath("Sprite2D/Attack/CollisionShape2D")
 sprite_2d = NodePath("Sprite2D")
+navigation_agent_2d = NodePath("NavigationAgent2D")
+path_update = NodePath("PathUpdate")
 
 [node name="HitBox" type="CollisionShape2D" parent="." unique_id=302035633]
 position = Vector2(0.5, 1)
@@ -33,7 +35,17 @@ position = Vector2(-9, 0)
 shape = SubResource("CircleShape2D_qe4n8")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=284205681]
-wait_time = 1.5
+wait_time = 0.75
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=46582206]
+target_desired_distance = 32.0
+simplify_path = true
+avoidance_enabled = true
+
+[node name="PathUpdate" type="Timer" parent="." unique_id=149617583]
+wait_time = 0.1
+autostart = true
 
 [connection signal="body_entered" from="Sprite2D/Attack" to="." method="SpiderHitBox"]
 [connection signal="body_exited" from="Sprite2D/Attack" to="." method="SpiderHitBoxExit"]
+[connection signal="timeout" from="PathUpdate" to="." method="PathGenerator"]

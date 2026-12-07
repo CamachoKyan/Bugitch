@@ -4,6 +4,7 @@ var direction
 
 var SPEED = 5
 var Pr
+var Damage
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,7 +18,7 @@ func BulletImpact(body: Node2D) -> void:
 	#print("Tocamos a:",body)
 	#print(body.has_method("GetDamage"))
 	if body.has_method("GetDamage") and body != Pr:
-		body.GetDamage(body.Damage)
+		body.GetDamage(Damage)
 		queue_free()
 	if body is TileMapLayer:
 		queue_free()

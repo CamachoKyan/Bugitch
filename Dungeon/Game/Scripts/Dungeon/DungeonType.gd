@@ -1,7 +1,9 @@
 class_name DungeonType extends Node2D
 const RoomHitBox = preload("uid://b7oplfr3od4ih")
 
-var Types=["Dungeon","Store","Chest","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon"]
+#var Types=["Dungeon","Store","Chest","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon"]
+var Types=["Dungeon","Store","Chest","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon","Dungeon"]
+#var Types=["Store"]
 
 var Size:Vector2i
 var Position:Vector2i
@@ -16,45 +18,57 @@ var ConectionDir:Array
 var Conections:Array #= [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 
 var ConectedRooms:Array
-#spawnear en 15 15 + distancia entre centro sala 45
+
+var ActualRound
+var TRounds
+
 func _ready() -> void:
-	pass
-	#Size = randi_range(5,12)
-	#
-	#for n in 3:
-		#if Conections[n] + Position < Vector2.ZERO:
-			#print("A")
-			
+	ActualRound =0
+	TRounds = randi_range(0,4)
+
 	if Type == "Dungeon":
 			RHitbox = RoomHitBox.instantiate()
-			#RHitbox.position = position
-			#RHitbox.position += 16*Vector2(.5,.5)
-			#print("Pos de la HitBox: ",CreateRoomPos)
-			RHitbox.scale = Size * 28
-			
+			RHitbox.scale = Size * 30
 			add_child(RHitbox)
+			GenerateRound()
+			for n in 30:
 			
-			#print("arañita en: ",CreateRoomPos)
-			for spoo in range(2,3):
-				print("arañita ",spoo)
-				const SPIDER = preload("uid://bqqq8xt5d4atl")
-				var spooder = SPIDER.instantiate()
-				
-				#print(RoomHitBox)
-				#print(RoomHitBox)
-				#spooder.position = global_position + (Vector2(randi_range(-6,6),randi_range(-6,6)) *16)
-				EnemiesList.append(spooder)
-				add_child(spooder)
+				const BOX = preload("uid://6wgauj1psutr")
+				var caja = BOX.instantiate()
+				caja.global_position = global_position+(Vector2(randi_range(-Size.x+1,Size.x-1),randi_range(-Size.y+1,Size.y-1)) *16)
+				get_parent().add_child(caja)
+			
+	elif Type =="Store":
+		const STORE = preload("uid://dyverwva81cdl")
+		var stores= STORE.instantiate()
+		add_child(stores)
+	elif Type=="Exit":
+		const WIN_DETECTOR = preload("uid://mlsgh8erkmb2")
+		var wd = WIN_DETECTOR.instantiate()
+		add_child(wd)
+		
 
+func _process(delta: float) -> void:
+	if ActualRound < TRounds and EnemiesList.is_empty() and Type == "Dungeon":
+		ActualRound+=1
+		GenerateRound(true)
+	elif ActualRound<=TRounds and EnemiesList.is_empty() and Type == "Dungeon":
+		Global.Player.set_collision_layer_value(14,false)
+		Global.Player.set_collision_mask_value(14,false)
+		queue_free()
+
+func GenerateRound(AI:bool = false) -> void:
+	for spoo in randi_range(3,6):
+				const WOLF = preload("uid://b8m5txqwp0b8d")
+				const SPIDER = preload("uid://bqqq8xt5d4atl")
+				var enemieees = [WOLF,SPIDER]
+				var EnemieToSpawn = enemieees.pick_random().instantiate()
+				EnemieToSpawn.AI = AI
+				EnemieToSpawn.position =  (Vector2(randi_range(-Size.x+1,Size.x-1),randi_range(-Size.y+1,Size.y-1)) *16)
+				EnemiesList.append(EnemieToSpawn)
+				add_child(EnemieToSpawn)
 
 func CreateRoom():
 	#Size = Vector2i(randi_range(7,21),randi_range(7,21))
 	Size = Vector2i(randi_range(14,21),randi_range(14,21))
 	#71
-	
-#func _process(delta: float) -> void:
-	#if Type == "Dungeon"
-		#if RHitbox.PlayerDetected:
-			#for En in EnemiesList:
-				#En.AI = true
-	

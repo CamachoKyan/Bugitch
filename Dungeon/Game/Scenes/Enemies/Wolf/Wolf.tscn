@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b8m5txqwp0b8d"]
+
+[ext_resource type="Script" uid="uid://b4nf7ihn4ymut" path="res://Game/Scripts/Enemies/Wolf/Wolf.gd" id="1_qqnse"]
+[ext_resource type="Texture2D" uid="uid://ds2mcx7gmc7ac" path="res://Game/Assets/Enemies/Wolf.png" id="2_2w0fp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gbpf"]
+size = Vector2(12, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2fjrj"]
+radius = 56.0
+
+[node name="Wolf" type="CharacterBody2D" unique_id=1897070112 node_paths=PackedStringArray("attack_timer", "hit_box", "sprite_2d", "navigation_agent_2d", "path_update")]
+collision_layer = 3
+collision_mask = 32770
+script = ExtResource("1_qqnse")
+attack_timer = NodePath("Timer")
+hit_box = NodePath("HitBox")
+sprite_2d = NodePath("Sprite2D")
+navigation_agent_2d = NodePath("NavigationAgent2D")
+path_update = NodePath("PathUpdate")
+
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=2104099870]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_3gbpf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=459408129]
+position = Vector2(3, -10)
+texture = ExtResource("2_2w0fp")
+
+[node name="Attack" type="Area2D" parent="Sprite2D" unique_id=1036125800]
+position = Vector2(6, 10)
+collision_layer = 3
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Attack" unique_id=615028694]
+position = Vector2(-9, 0)
+shape = SubResource("CircleShape2D_2fjrj")
+
+[node name="Timer" type="Timer" parent="." unique_id=657399610]
+wait_time = 0.35
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=419533546]
+target_desired_distance = 32.0
+simplify_path = true
+avoidance_enabled = true
+debug_use_custom = true
+
+[node name="PathUpdate" type="Timer" parent="." unique_id=526297028]
+wait_time = 0.1
+autostart = true
+
+[connection signal="body_entered" from="Sprite2D/Attack" to="." method="WolfHitBox"]
+[connection signal="body_exited" from="Sprite2D/Attack" to="." method="WolfHitBoxExit"]
+[connection signal="timeout" from="PathUpdate" to="." method="PathGenerator"]

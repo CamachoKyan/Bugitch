@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dnkjr21sepibo"]
+
+[ext_resource type="Script" uid="uid://64uh2cr778ob" path="res://Game/Scripts/Weapons/Weapons.gd" id="1_vsdvo"]
+[ext_resource type="Texture2D" uid="uid://drce4qxw1q3hy" path="res://Game/Assets/Weapons/Guns/Armas.png" id="2_scmqv"]
+[ext_resource type="Texture2D" uid="uid://c3flkctucimrh" path="res://Game/Assets/Weapons/Melee/Armas_3.png" id="3_4sc3o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juetv"]
+atlas = ExtResource("2_scmqv")
+region = Rect2(1, 2, 16, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjgig"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_juetv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7f8jr"]
+radius = 18.0
+
+[node name="Weapons" type="Node2D" unique_id=1173118272]
+script = ExtResource("1_vsdvo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1396700780]
+sprite_frames = SubResource("SpriteFrames_sjgig")
+animation = &"idle"
+
+[node name="BulletSpawn" type="Marker2D" parent="." unique_id=254132343]
+position = Vector2(11, -2)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1648430966]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=311310847]
+visible = false
+position = Vector2(19, 0)
+texture = ExtResource("3_4sc3o")
+region_enabled = true
+region_rect = Rect2(1, 2, 37, 11)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=926097278]
+position = Vector2(23, 0)
+shape = SubResource("CircleShape2D_7f8jr")

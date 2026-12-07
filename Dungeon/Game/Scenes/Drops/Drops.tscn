@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ddlw4rt7b3v25"]
+
+[ext_resource type="Script" uid="uid://ceujvmysqsna4" path="res://Game/Scripts/Drops/Drops.gd" id="1_fefv4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
+
+[node name="Drops" type="StaticBody2D" unique_id=41662198]
+script = ExtResource("1_fefv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=16361506]
+shape = SubResource("CircleShape2D_qe4n8")

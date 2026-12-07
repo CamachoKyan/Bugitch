@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://mlsgh8erkmb2"]
+
+[ext_resource type="Script" uid="uid://d11scom5o11hn" path="res://Game/Scenes/UI/Win/win_detector.gd" id="1_lxqkj"]
+[ext_resource type="Texture2D" uid="uid://cg3jf25wxupj0" path="res://Game/Assets/UI/EXIT.png" id="2_x1po2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
+radius = 32.0
+
+[node name="Area2D" type="Area2D" unique_id=786048389]
+collision_layer = 575747
+collision_mask = 49155
+script = ExtResource("1_lxqkj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2007006180]
+shape = SubResource("CircleShape2D_qe4n8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1178799550]
+position = Vector2(6, 8)
+scale = Vector2(2, 2)
+texture = ExtResource("2_x1po2")
+offset = Vector2(-3, 0.5)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

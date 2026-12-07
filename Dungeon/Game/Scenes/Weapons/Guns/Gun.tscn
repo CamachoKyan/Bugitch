@@ -18,10 +18,15 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Gun" type="Node2D" unique_id=811164911 node_paths=PackedStringArray("bullet_spawn")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_qe4n8"]
+radius = 16.0
+
+[node name="Gun" type="Node2D" unique_id=811164911 node_paths=PackedStringArray("bullet_spawn", "animated_sprite_2d", "area_collision")]
 position = Vector2(6, -1)
 script = ExtResource("1_rann2")
 bullet_spawn = NodePath("BulletSpawn")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+area_collision = NodePath("Area2D/AreaCollision")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1789155762]
 sprite_frames = SubResource("SpriteFrames_qe4n8")
@@ -32,3 +37,10 @@ position = Vector2(11, -2)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=794827718]
 zoom = Vector2(8.61, 8.61)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=303063137]
+collision_layer = 256
+collision_mask = 256
+
+[node name="AreaCollision" type="CollisionShape2D" parent="Area2D" unique_id=1271674010]
+shape = SubResource("CircleShape2D_qe4n8")

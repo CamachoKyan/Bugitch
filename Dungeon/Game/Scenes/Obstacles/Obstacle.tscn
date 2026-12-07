@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cvsjp06phcvaa"]
+
+[ext_resource type="Texture2D" uid="uid://dmko1kqgw4dp1" path="res://Game/Assets/Obstacles/Box.png" id="1_4iui1"]
+[ext_resource type="Script" uid="uid://cl1t6w11e0a8b" path="res://Game/Scripts/Obstacles/Box.gd" id="1_slovs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe4n8"]
+size = Vector2(16, 16)
+
+[node name="Box" type="CharacterBody2D" unique_id=271737645]
+collision_layer = 51203
+collision_mask = 51203
+script = ExtResource("1_slovs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=325408605]
+position = Vector2(-2, -8)
+texture = ExtResource("1_4iui1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=727624427]
+shape = SubResource("RectangleShape2D_qe4n8")
